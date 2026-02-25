@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Invitación | Gran Inauguración</title>
+
+  <!-- Tipografías (puedes cambiarlas por las de tu marca) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+:root{
+  --orange:#F07E19;
+  --blue:#0155AD;
+  --ink:#0f172a;
+
+  /* Líneas como invitación */
+  --line1: rgba(1,85,173,.55);
+  --line2: rgba(1,85,173,.25);
+}
+
+/* Fondo general */
+body{
+  margin:0;
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  background:#eef1f6;
+  font-family: Montserrat, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+/* Formato 4:5 */
+.inv-wrap{
+  position:relative;
+  width:min(860px, 96vw);
+  aspect-ratio:4/5;
+  border-radius:18px;
+  overflow:hidden;
+
+  /* Papel + grano sutil (premium) */
+  background:
+    radial-gradient(1200px 900px at 15% 10%, rgba(240,126,25,.06), transparent 55%),
+    radial-gradient(1000px 800px at 90% 15%, rgba(1,85,173,.07), transparent 55%),
+    linear-gradient(180deg, #fbfaf8, #f4f2ed);
+}
+
+/* “Grano” ligero sin imagen */
+.inv-wrap::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(0,0,0,.035), transparent 35%),
+    radial-gradient(circle at 80% 20%, rgba(0,0,0,.03), transparent 40%),
+    radial-gradient(circle at 60% 75%, rgba(0,0,0,.025), transparent 45%);
+  opacity:.55;
+  pointer-events:none;
+  z-index:1;
+}
+
+/* ======= MARCO DOBLE (como invitación) ======= */
+.inv-frame{
+  position:absolute;
+  inset:22px;
+  border:2px solid var(--line1);
+  border-radius:14px;
+  pointer-events:none;
+  z-index:6;
+}
+.inv-frame::after{
+  content:"";
+  position:absolute;
+  inset:10px;
+  border:1px solid var(--line2);
+  border-radius:10px;
+}
+
+/* ======= ESCUADRAS PREMIUM (doble trazo) ======= */
+.inv-corner{
+  position:absolute;
+  width:84px;
+  height:84px;
+  pointer-events:none;
+  z-index:7;
+}
+
+/* trazo principal */
+.inv-corner::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-color: var(--line1);
+}
+
+/* trazo interno (más fino) */
+.inv-corner::after{
+  content:"";
+  position:absolute;
+  inset:10px;
+  border-color: var(--line2);
+}
+
+.inv-corner.tl{top:22px; left:22px;}
+.inv-corner.tl::before{border-left:3px solid; border-top:3px solid;}
+.inv-corner.tl::after{border-left:2px solid; border-top:2px solid;}
+
+.inv-corner.tr{top:22px; right:22px;}
+.inv-corner.tr::before{border-right:3px solid; border-top:3px solid;}
+.inv-corner.tr::after{border-right:2px solid; border-top:2px solid;}
+
+.inv-corner.bl{bottom:22px; left:22px;}
+.inv-corner.bl::before{border-left:3px solid; border-bottom:3px solid;}
+.inv-corner.bl::after{border-left:2px solid; border-bottom:2px solid;}
+
+.inv-corner.br{bottom:22px; right:22px;}
+.inv-corner.br::before{border-right:3px solid; border-bottom:3px solid;}
+.inv-corner.br::after{border-right:2px solid; border-bottom:2px solid;}
+
+/* ======= TOP TEXT (igual composición) ======= */
+.inv-top{
+  position:absolute;
+  top:0; left:0; right:0;
+  padding:56px 56px 0;
+  text-align:center;
+  z-index:10;
+}
+
+.inv-kicker{
+  font-family: Montserrat, sans-serif;
+  font-weight:800;
+  letter-spacing:2.2px;
+  text-transform:uppercase;
+  color:var(--orange);
+  
+  font-size: clamp(32px, 4.1vw, 54px);
+}
+
+/* “INAUGURACIÓN” condensada como el ejemplo */
+.inv-title{
+  margin-top:6px;
+  font-family: Oswald, sans-serif;
+  font-weight:700;
+  text-transform:uppercase;
+  color:var(--blue);
+  letter-spacing:1.2px;
+  line-height:1;
+  font-size: clamp(54px, 6.2vw, 78px);
+  transform: scaleX(1.03); /* un toque más ancho */
+}
+
+/* Línea separadora como la invitación */
+.inv-date{
+  margin-top:14px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:16px;
+  font-family: Montserrat, sans-serif;
+  font-weight:800;
+  letter-spacing:1.2px;
+  font-size: clamp(18px, 2.2vw, 26px);
+  color: rgba(15,23,42,.92);
+  position:relative;
+  padding-top:10px;
+}
+
+/* línea arriba de la fecha */
+.inv-date::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:min(520px, 76%);
+  height:2px;
+  background: linear-gradient(90deg, transparent, var(--line1), transparent);
+  opacity:.9;
+}
+
+/* línea abajo de la fecha (parecida) */
+.inv-time{
+  margin-top:6px;
+  font-family: Montserrat, sans-serif;
+  font-weight:800;
+  letter-spacing:2px;
+  font-size: clamp(18px, 2.6vw, 28px);
+  color: rgba(15,23,42,.92);
+  position:relative;
+  padding-bottom:10px;
+}
+.inv-time::after{
+  content:"";
+  position:absolute;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:min(520px, 76%);
+  height:2px;
+  background: linear-gradient(90deg, transparent, var(--line1), transparent);
+  opacity:.45;
+}
+
+.inv-date .sep{opacity:.38}
+
+/* ======= LOGO / HERO (tus imágenes) ======= */
+.inv-logo{
+  position:absolute;
+  top:40.5%;
+  left:50%;
+  transform:translate(-50%, -50%);
+  z-index:10;
+  width:min(320px, 68%);
+  text-align:center;
+}
+.inv-logo img{
+  width:100%;
+  height:auto;
+  display:block;
+  object-fit:contain;
+  filter: drop-shadow(0 10px 16px rgba(2,6,23,.12));
+}
+
+.inv-hero{
+  position:absolute;
+  left:50%;
+  top:60%;
+  transform:translate(-50%, -50%);
+  z-index:8;
+  width:min(760px, 92%);
+}
+.inv-hero img{
+  width:100%;
+  height:auto;
+  display:block;
+  object-fit:contain;
+  filter: drop-shadow(0 18px 22px rgba(2,6,23,.18));
+  pointer-events:none;
+  user-select:none;
+}
+
+/* ======= COUNTDOWN (premium, discreto) ======= */
+.inv-countdown{
+  position:absolute;
+  left:0; right:0;
+  bottom:18%;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  text-align:center;
+  z-index:11;
+  padding:0 18px;
+}
+
+.inv-countdown .label{
+  width:100%;
+  font-weight:800;
+  color: rgba(15,23,42,.62);
+  letter-spacing:.6px;
+  margin-bottom:2px;
+}
+
+.pill{
+  display:flex;
+  gap:8px;
+  align-items:baseline;
+  padding:10px 12px;
+  border-radius:14px;
+  border:1px solid rgba(1,85,173,.18);
+  background: rgba(255,255,255,.62);
+  box-shadow: 0 10px 22px rgba(2,6,23,.08);
+  min-width:90px;
+  justify-content:center;
+  backdrop-filter: blur(7px);
+}
+
+.pill .num{
+  font-family: Montserrat, sans-serif;
+  font-weight:900;
+  font-size:22px;
+  color:var(--blue);
+  letter-spacing:.6px;
+}
+.pill .unit{
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:1px;
+  color: rgba(15,23,42,.55);
+  text-transform:uppercase;
+}
+.pill.highlight{
+  border-color: rgba(240,126,25,.30);
+}
+.pill.highlight .num{color:var(--orange);}
+
+.status{
+  width:100%;
+  font-size:13px;
+  color: rgba(15,23,42,.55);
+  margin-top:2px;
+  display: none;
+}
+
+/* ======= BOTTOM (como ejemplo) ======= */
+.inv-bottom{
+  position:absolute;
+  left:0; right:0; bottom:0;
+  padding:18px 56px 44px;
+  text-align:center;
+  z-index:12;
+}
+
+.addr{
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  gap:10px;
+  font-weight:800;
+  color: rgba(15,23,42,.78);
+  line-height:1.25;
+  font-size: clamp(14px, 1.6vw, 18px);
+}
+.pin{font-size:18px; line-height:1; margin-top:2px}
+
+/* Texto cursivo como invitación */
+.inv-msg{
+  margin-top:10px;
+  font-style:italic;
+  color: rgba(15,23,42,.62);
+  font-size: clamp(14px, 1.6vw, 18px);
+}
+
+/* “¡Te esperamos!” con más presencia */
+.inv-cta{
+  margin-top:8px;
+  font-family: Montserrat, sans-serif;
+  font-weight:800;
+  font-style:italic;
+  color: var(--blue);
+  font-size: clamp(18px, 2vw, 22px);
+}
+
+/* ===================== MOBILE: ALARGAR FONDO (EVITA AMONTONAR) ===================== */
+@media (max-width:520px){
+
+  body{
+    padding:12px;
+    place-items:start center;
+  }
+
+  /* 🔥 CLAVE: ya no forzamos 4:5 en móvil */
+  .inv-wrap{
+    width: min(420px, 96vw);
+    aspect-ratio: auto;          /* <- rompe el bloqueo */
+    min-height: 920px;           /* <- “alarga” el fondo */
+    height: auto;
+  }
+
+  /* Marco y esquinas se ajustan al nuevo alto */
+  .inv-frame{ inset:12px; }
+  .inv-frame::after{ inset:7px; }
+
+  .inv-corner{ width:56px; height:56px; }
+  .inv-corner::after{ inset:7px; }
+
+  /* Header un poco más compacto */
+  .inv-top{ padding:38px 14px 0; }
+
+  .inv-kicker{
+    font-size: clamp(22px, 7vw, 34px);
+    letter-spacing: 2.6px;
+  }
+
+  .inv-title{
+    font-size: clamp(42px, 10.5vw, 62px);
+  }
+
+  .inv-date{ font-size: 16px; gap:10px; }
+  .inv-time{ font-size: 16px; }
+
+  /* Reposicionar elementos con MÁS espacio vertical */
+  .inv-logo{
+    top: 32%;
+    width: min(240px, 72%);
+  }
+
+  .inv-hero{
+    top: 50%;
+    width: 110%;
+  }
+
+  /* Countdown más abajo, sin chocar con dirección */
+  .inv-countdown{
+    bottom: 15%;
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  /* 2 por fila para no invadir texto */
+  .pill{
+    width: calc(50% - 8px);
+    min-width: 0;
+    padding: 8px 10px;
+    border-radius: 12px;
+  }
+  .pill .num{ font-size: 18px; }
+  .pill .unit{ font-size: 10px; }
+
+  /* Footer con más aire y sin encimar */
+  .inv-bottom{
+    padding: 10px 14px 20px;
+  }
+
+  .addr{
+    font-size: 13px;
+    line-height: 1.15;
+    gap: 6px;
+  }
+  .inv-msg{ font-size: 13px; margin-top: 6px; }
+  .inv-cta{ font-size: 16px; margin-top: 4px; }
+}
+
+/* Teléfonos MUY pequeños (360px) */
+@media (max-width:380px){
+  .inv-wrap{
+    width: min(360px, 96vw);
+    min-height: 780px; /* un poquito más alto */
+  }
+  .inv-logo{ top: 35.5%; width: min(220px, 76%); }
+  .inv-countdown{ bottom: 21%; }
+}
+  </style>
+</head>
+
+<body>
+  <div class="inv-wrap">
+  <!-- Marco y esquinas -->
+  <div class="inv-frame" aria-hidden="true"></div>
+  <span class="inv-corner tl" aria-hidden="true"></span>
+  <span class="inv-corner tr" aria-hidden="true"></span>
+  <span class="inv-corner bl" aria-hidden="true"></span>
+  <span class="inv-corner br" aria-hidden="true"></span>
+
+  <!-- Contenido superior (texto) -->
+  <header class="inv-top">
+    <div class="inv-kicker">GRAN</div>
+    <div class="inv-title">INAUGURACIÓN</div>
+
+    <div class="inv-date">
+      <span id="invDay">27</span>
+      <span class="sep">|</span>
+      <span id="invMonth">FEBRERO</span>
+      <span class="sep">|</span>
+      <span id="invYear">2026</span>
+    </div>
+
+    <div class="inv-time" id="invTime">10:00 AM</div>
+  </header>
+
+  <!-- LOGO (misma posición que tu ejemplo: centro, arriba del listón) -->
+  <div class="inv-logo">
+    <img src="logo.png" alt="Logo Ferretería El Anzuelo">
+  </div>
+
+  <!-- TIJERAS + LISTÓN (misma posición que tu ejemplo: diagonal medio-baja) -->
+  <div class="inv-hero">
+    <img src="tijeras.png" alt="Tijeras y listón">
+  </div>
+
+  <!-- COUNTDOWN (lo pongo centrado y discreto, entre logo y dirección) -->
+  <section class="inv-countdown" aria-live="polite">
+    <div class="label">FALTAN:</div>
+
+    <div class="pill highlight">
+      <span class="num" id="cdDays">--</span>
+      <span class="unit">Días</span>
+    </div>
+
+    <div class="pill">
+      <span class="num" id="cdHours">--</span>
+      <span class="unit">Horas</span>
+    </div>
+
+    <div class="pill">
+      <span class="num" id="cdMins">--</span>
+      <span class="unit">Min</span>
+    </div>
+
+    <div class="pill">
+      <span class="num" id="cdSecs">--</span>
+      <span class="unit">Seg</span>
+    </div>
+<div class="status" id="cdStatus">Calculando…</div>
+    
+  </section>
+
+  <!-- Dirección y cierre -->
+  <footer class="inv-bottom">
+    <div class="inv-address">
+      <div class="addr">
+        <span class="pin" aria-hidden="true">📍</span>
+        <div>
+          <div class="line1">Calle Francisco I. Madero #769</div>
+          <div class="line2">Zona Centro, Tamasopo, S.L.P.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="inv-msg">Te invitamos a celebrar con nosotros esta nueva etapa.</div>
+    <div class="inv-cta">¡Te esperamos!</div>
+  </footer>
+</div>
+<script>
+  /**
+   * ===================== CONFIG EVENTO =====================
+   * month: 0=Enero, 1=Febrero, ...
+   */
+  const EVENT = {
+    date: { year: 2026, month: 1, day: 27, hour: 10, minute: 0 },
+    display: { day: "27", month: "FEBRERO", year: "2026", time: "10:00 AM" }
+  };
+
+  // Pintar encabezado
+  document.getElementById("invDay").textContent   = EVENT.display.day;
+  document.getElementById("invMonth").textContent = EVENT.display.month;
+  document.getElementById("invYear").textContent  = EVENT.display.year;
+  document.getElementById("invTime").textContent  = EVENT.display.time;
+
+  // Countdown
+  const elDays = document.getElementById("cdDays");
+  const elHours = document.getElementById("cdHours");
+  const elMins = document.getElementById("cdMins");
+  const elSecs = document.getElementById("cdSecs");
+  const elStatus = document.getElementById("cdStatus");
+
+  const pad2 = (n) => String(n).padStart(2, "0");
+
+  function getEventDate(){
+    return new Date(
+      EVENT.date.year,
+      EVENT.date.month,
+      EVENT.date.day,
+      EVENT.date.hour,
+      EVENT.date.minute,
+      0, 0
+    );
+  }
+
+  function tick(){
+    const now = new Date();
+    const target = getEventDate();
+    const diff = target - now;
+
+    if (diff <= 0){
+      elDays.textContent = "00";
+      elHours.textContent = "00";
+      elMins.textContent = "00";
+      elSecs.textContent = "00";
+      elStatus.textContent = "¡Hoy es el evento!";
+      return;
+    }
+
+    const totalSeconds = Math.floor(diff / 1000);
+    const days = Math.floor(totalSeconds / 86400);
+    const hours = Math.floor((totalSeconds % 86400) / 3600);
+    const mins = Math.floor((totalSeconds % 3600) / 60);
+    const secs = totalSeconds % 60;
+
+    elDays.textContent = pad2(days);
+    elHours.textContent = pad2(hours);
+    elMins.textContent = pad2(mins);
+    elSecs.textContent = pad2(secs);
+
+    elStatus.textContent = `Faltan ${days} día(s) y ${pad2(hours)}:${pad2(mins)}:${pad2(secs)}.`;
+  }
+
+  tick();
+  setInterval(tick, 1000);
+</script>
+</body>
+</html>
